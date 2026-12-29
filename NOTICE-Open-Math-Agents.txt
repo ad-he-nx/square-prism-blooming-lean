@@ -1,0 +1,12 @@
+This notice applies to the adapted statement in Prism/Public.lean.
+
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+Continuous blooming of a given convex polyhedral net
+Lean statement by @Dolcruz
+https://github.com/lefttosolve2/open-math-agents/blob/36ff1f5735fc48ddce906f3806ddd9cc4b619412/statements/wp-connellys-blooming-conjecture.lean
+
+The imports have been specialized and the proposed universal statement
+has been named EveryNetBlooms. The original statement is distributed
+under the Apache License, Version 2.0. See LICENSE-Open-Math-Agents.txt.

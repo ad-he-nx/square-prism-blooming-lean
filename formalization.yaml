@@ -1,0 +1,153 @@
+version: v0.4
+project:
+  name: A Counterexample to a Natural Strengthening of Connelly’s Blooming Conjecture
+  description: A fixed polygonal cut on a right square prism gives a net with an injective planar
+    development at every positive height. At sufficiently small heights, no continuous collision-free
+    motion of its hinged plates from the folded state reaches any planar placement. This refutes
+    the assertion that every prescribed net of a convex polyhedron admits a blooming.
+  authors:
+  - Adam Henriksson
+  responsible_maintainers:
+  - Adam Henriksson
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.MG
+  - math.CO
+  msc2020:
+  - 52B10
+  - 52C25
+sources:
+- title: A Counterexample to a Natural Strengthening of Connelly’s Blooming Conjecture
+  authors:
+  - Adam Henriksson
+  location: paper.pdf
+  type: paper
+  relationship: formalizes
+  note: Theorem 1 and its application in §9, revised 29 December 2026.
+  id: doi:10.5281/zenodo.25740485
+  author_endorsement: participated
+  license: CC-BY-4.0
+- title: Metric combinatorics of convex polyhedra. Cut loci and nonoverlapping unfoldings
+  authors:
+  - E. Miller
+  - I. Pak
+  location: §9, Conjecture 9.12
+  type: paper
+  relationship: background
+  note: Discrete Comput. Geom. 39 (2008), 339–388. The conjecture concerns the existence of
+    some monotonically blooming net for each convex polyhedron.
+  id: https://www.math.ucla.edu/~pak/papers/FoldLI.pdf
+- title: Continuous blooming of convex polyhedra
+  authors:
+  - E. D. Demaine
+  - M. L. Demaine
+  - V. Hart
+  - J. Iacono
+  - S. Langerman
+  - J. O’Rourke
+  location: Graphs Combin. 27 (2011), 363–376
+  type: paper
+  relationship: background
+  note: The source unfolding blooms, and further cuts can make any net bloom.
+  id: https://erikdemaine.org/papers/Blooming_GC/paper.pdf
+- title: Edge unfolding and continuous blooming of convex prismatoids
+  authors:
+  - E. D. Demaine
+  - J. O’Rourke
+  location: arXiv:2612.32785v1 (2026), Theorem 2
+  type: paper
+  relationship: background
+  note: A suitable choice of edge cuts gives a monotone blooming of the square prism.
+  id: https://arxiv.org/abs/2612.32785v1
+- title: Continuous blooming of convex polytopes
+  authors:
+  - I. Pak
+  location: Hexagon 2612.08946v1 (2026), Theorems 1.1 and 1.2, §§5–7 and Conjecture 8.1
+  type: paper
+  relationship: adapts
+  note: The construction adapts Pak’s paired branches, first threshold time, layer order, marked
+    distances and slope 1/30. A narrow strip with two freely turning parallel hinges replaces
+    a single hinge. Conjecture 8.1 concerns prescribed edge unfoldings.
+  id: https://hexagonmath.org/pdf/2612.08946v1
+- title: Continuous blooming of a given convex polyhedral net
+  authors:
+  - Open Math Agents
+  - '@Dolcruz'
+  location: Lean statement by @Dolcruz, 26 December 2026
+  type: Lean statement
+  relationship: adapts
+  note: The definitions of a net and a blooming and the order of the universal quantifiers are
+    preserved. The first target states the negation.
+  id: https://github.com/lefttosolve2/open-math-agents/blob/36ff1f5735fc48ddce906f3806ddd9cc4b619412/statements/wp-connellys-blooming-conjecture.lean
+  license: Apache-2.0
+related_formalizations:
+- id: https://zenodo.org/records/25740485
+  relationship: adapts
+  note: The Prism library and its integer certificates come from the Lean sources accompanying
+    the revised paper.
+- id: https://github.com/lefttosolve2/open-math-agents/blob/36ff1f5735fc48ddce906f3806ddd9cc4b619412/statements/wp-connellys-blooming-conjecture.lean
+  relationship: adapts
+  note: The Open Math Agents definitions and universal statement are adapted in Prism/Public.lean
+    and in both comparison modules. The original statement is due to @Dolcruz.
+status:
+  scope: Theorem 1 and the negative answer to the Open Math Agents question. The comparison
+    targets cover the universal negation and the square-prism family, including a fixed 173-segment
+    pattern, the cut through all eight vertices, the development for every positive height and
+    the obstruction to every planar endpoint for sufficiently small heights. The proof library
+    also establishes the plate and hinge counts and the displacement bound for motions with
+    no endpoint restriction.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3 Astra
+    framework: OpenAI
+    tool_setup: AI assistance with the research, programs and a manuscript draft. The main AI
+      contributions to the proof came from GPT-6.3 Astra.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: OpenAI Codex (GPT-6) adapted the library to Lean’s module system, added the
+      comparison statements and proofs, and prepared the documentation and verification scripts.
+      The port changes imports and declaration visibility, including access to the sorting definitions
+      used by the certificates in Prism/Positive.lean. The coordinate check uses the repository
+      paths. Local checks covered the proofs, exported declarations and coordinates.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  spend_usd: not tracked
+fidelity:
+  divergences: The cut crosses face interiors. The result leaves the question about prescribed
+    edge unfoldings separate and is consistent with the existence of a blooming for another
+    net of the same prism. The height threshold is existential. The proof uses ultrafilter limits
+    for the subsequence argument in §7. The drawings and the historical results in the introduction
+    lie outside the formalization. The exact comparison with Table 1 is a separate Python check.
+review:
+  status: self-assessed
+  notes: Local proof checks. No independent review is claimed.
+alignment:
+  namespace: SquarePrism
+  statements:
+  - source: §9, consequence of Theorem 1. Negation of the universal assertion in the Open Math
+      Agents statement by @Dolcruz.
+    lean: SquarePrism.negative_answer
+    module: Solution
+    status: proved
+  - source: Theorem 1, §§2 and 9 and Appendix A. A single rational cut pattern gives nets at
+      all positive heights and excludes all planar endpoints for sufficiently small heights.
+    lean: SquarePrism.square_prism
+    module: Solution
+    status: proved
